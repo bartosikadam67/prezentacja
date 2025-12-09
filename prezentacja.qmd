@@ -1,0 +1,143 @@
+---
+title: "prezentacja"
+author: "Adam Bartosik"
+institute: "KMMiS, UPP"
+date: "09.12.2026"
+date-format: "[Programowanie w R, semestr zimowy ] 2025/2026"
+execute:
+  echo: true
+format: 
+  revealjs:
+    theme: [default, style/theme.scss]
+    css: style/theme.css
+    html-math-method: mathml
+    margin-left: '3rem'
+    slide-number: true
+    navigation-mode: linear
+    embed-resources: true 
+    toc: false
+    toc-depth: 1
+    toc-title: "Plan przedmiotu"
+    show-slide-number: all
+    pdf-max-pages-per-slide: 1
+    code-block-bg: true
+    highlight-style: arrow
+progress: true
+menu: true
+smaller: true
+scrollable: false
+margin: 0.1
+revealOptions:
+  width: 1280
+  height: 720
+disable-layout: false
+transition: fade
+transition-speed: default
+engine: knitr
+bibliography: references.bib
+---
+
+# WITAM WITAM
+
+## O to moje powitanie
+
+Dzień dobry
+
+# TAKI O TO DRUGI SLAJD
+
+::: callout-note
+## Notaka do samego siebie
+
+Trzeba zrobić prezentacje
+:::
+
+::: callout-tip
+## Tip
+
+Trzeba włożyć do ryżu
+:::
+
+# DZIŚ POROZMAWIAMY O PIŁCE NOŻNEJ
+
+::: columns
+::: column
+PIŁKA NOŻNA JEST SPOKO I LA LIGA TEŻ
+:::
+
+::: column
+COŚ TU JEST
+:::
+:::
+
+# Takie są drużyny
+
+```{r echo=FALSE}
+library(dplyr)
+library(knitr)
+laliga <- read.csv("LaLiga_Matches.csv")
+
+kluby <- laliga %>%
+  select(HomeTeam, AwayTeam) %>%
+  unlist() %>%
+  unique() %>%
+  sort()
+
+df_kluby <- data.frame(Klub = kluby)
+
+
+knitr::kable(df_kluby)
+
+```
+
+# TAKIE LOGO
+
+![Mecze](LaLiga-EA-Sports-Logo-300x300.png)
+
+# wykres
+
+```{r echo=FALSE}
+library(ggplot2)
+library(dplyr)
+library(readr)
+laliga %>%
+  group_by(Season) %>%
+  summarise(avg_goals = mean(FTHG + FTAG, na.rm = TRUE)) %>%
+  ggplot(aes(x = Season, y = avg_goals)) +
+  geom_line(group = 1, color = "red") +
+  geom_point(color = "darkred") +
+  theme_minimal() +
+  labs(title = "Średnia liczba goli na mecz w sezonie",
+       x = "Sezon", y = "Średnia goli")
+```
+
+# ważny cytat
+
+```         
+> "Piłka nożna to najważniejsza rzecz z rzeczy mniej ważnych."  — Jan Paweł II 
+```
+
+# Wykres 2
+
+```{r echo=FALSE}
+ggplot(laliga, aes(x = HomeTeam, y = FTHG)) +
+  geom_boxplot(fill = "skyblue") +
+  theme_minimal() +
+  labs(title = "Rozkład liczby goli gospodarzy",
+       x = "Drużyna gospodarzy", y = "Gole")
+```
+
+# COŚ
+
+Według @hadley2016 to jest spoko ok
+
+# COŚ 2
+
+Jak mówi @pr "łatwo uciec od odopowiedzialności, wystarczy się postarać"
+
+# Zaraz się żegnamy
+
+:(
+
+# O to moje pożegnaie
+
+do widzenia
